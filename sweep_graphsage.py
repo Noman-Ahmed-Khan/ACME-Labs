@@ -24,7 +24,7 @@ import torch.nn.functional as F
 import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.manifold import TSNE
-from gcn_cora.data import load_cora
+from gcn_cora.data import load_dataset
 from gcn_cora.models import GraphSAGE
 from gcn_cora.utils import set_seed, accuracy, ensure_dir
 from gcn_cora.utils import clean_outputs
@@ -44,7 +44,11 @@ def train_graphsage(cfg, aggr, device):
     ensure_dir(save_dir)
     cfg_local["save_model"] = f"{save_dir}/graphsage_{aggr}.pt"
 
-    data = load_cora(root=cfg_local.get("root", "data/Cora"), normalize_features=cfg_local.get("normalize_features", True))
+    data = load_dataset(
+        dataset=cfg.get("dataset", "cora"),
+        root=cfg.get("root", "data/Cora"),
+        normalize_features=cfg.get("normalize_features", True)
+    )
     data = data.to(device)
 
     input_dim = data.num_node_features
@@ -179,7 +183,11 @@ def main():
         results.append(res)
         if labels is None:
             # get labels from data (reload dataset to CPU for labels)
-            data = load_cora(root=cfg.get("root", "data/Cora"), normalize_features=cfg.get("normalize_features", True))
+            data = load_dataset(
+                dataset=cfg.get("dataset", "cora"),
+                root=cfg.get("root", "data/Cora"),
+                normalize_features=cfg.get("normalize_features", True)
+            )
             labels = data.y.cpu().numpy()
 
         # also call visualize per model to save confusion/graph images (optional)

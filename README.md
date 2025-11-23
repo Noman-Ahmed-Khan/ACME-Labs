@@ -253,6 +253,12 @@ You can change ANY hyperparameter here.
 ### **`gcn_cora/data.py`**
 
 Loads the Cora dataset using `Planetoid`, normalizes features, returns a PyG `Data` object.
+OR
+Use toy data set by specifying dataset name in config
+
+```yaml
+dataset: "cora" # "toy"
+```
 
 ### **`gcn_cora/models.py`**
 
