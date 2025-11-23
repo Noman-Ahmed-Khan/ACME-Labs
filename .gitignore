@@ -1,0 +1,79 @@
+# -----------------------------
+# Python cache / temp files
+# -----------------------------
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.DS_Store
+
+# Byte-compiled / optimized / DLL files
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+*.log
+
+# -----------------------------
+# Virtual environments
+# -----------------------------
+venv/
+.env/
+.venv/
+env/
+ENV/
+
+# -----------------------------
+# Jupyter
+# -----------------------------
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# -----------------------------
+# Project-specific: outputs
+# -----------------------------
+outputs/checkpoints/
+outputs/figures/
+outputs/logs/
+outputs/tmp/
+
+# Do not commit trained models
+*.pt
+*.pth
+
+# -----------------------------
+# Datasets (large content)
+# -----------------------------
+data/
+data/*
+
+# Allow config files inside data (optional)
+!data/.gitkeep
+
+# -----------------------------
+# OS / Editor files
+# -----------------------------
+Thumbs.db
+ehthumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# -----------------------------
+# PyTorch Geometric cache
+# -----------------------------
+*.pkl
+*.npz
+*.pt.tmp
+torch_geometric/*
+cache/
+tmp/
+
+# -----------------------------
+# Package installer leftovers
+# -----------------------------
+pip-wheel-metadata/
+*.egg-info/

@@ -1,0 +1,12 @@
+# requirements.txt
+# Note: install PyTorch & PyTorch Geometric following official instructions for your CUDA / CPU.
+# Example CPU install (adjust versions as needed). For GPU, see https://pytorch.org and https://pytorch-geometric.readthedocs.io
+
+torch>=2.0.0
+torchvision
+torchaudio
+torch-geometric>=2.0.0
+scikit-learn
+matplotlib
+pyyaml
+networkx
